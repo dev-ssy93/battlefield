@@ -1,0 +1,19 @@
+{
+  "_comment": "series.path 는 문자열 또는 글롭 문자열 리스트(여러 파일 이어붙임). 단일 패널 + 상단 봉 단위 필터로 1/5/15/30/60분 전환. 원본은 1분봉(kline60)이라 상위 봉은 서버가 집계.",
+  "_source": "s3://otify-goai-data/ref/data.binance.vision/data/futures/um/daily/kline60/v2/BTCUSDT/ — 월별 롤업(2026-01~04) + 5월 일별(01,02). 겹치지 않게 구성.",
+  "series": [
+    {
+      "id": "btc",
+      "label": "BTCUSDT 선물 실측 (2026-01~05)",
+      "format": "parquet",
+      "role": "actual",
+      "path": [
+        "s3://otify-goai-data/ref/data.binance.vision/data/futures/um/daily/kline60/v2/BTCUSDT/BTCUSDT-trades-kline60-v2-2026-0[1-4].parquet",
+        "s3://otify-goai-data/ref/data.binance.vision/data/futures/um/daily/kline60/v2/BTCUSDT/BTCUSDT-trades-kline60-v2-2026-05-0[12].parquet"
+      ]
+    }
+  ],
+  "panels": [
+    { "id": "btc", "title": "BTCUSDT 선물 실측 — 2026-01~05 (상단 봉 단위로 전환)", "segments": ["btc"] }
+  ]
+}

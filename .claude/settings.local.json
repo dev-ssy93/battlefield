@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(viz/backend/.venv/bin/pip list *)",
+      "Bash(viz/backend/.venv/bin/pip install *)",
+      "Bash(./.venv/bin/python -)",
+      "Bash(curl -s localhost:8000/api/health)",
+      "Bash(break)",
+      "Bash(curl -s localhost:8000/api/config)",
+      "Bash(./.venv/bin/python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\([\\(s['id'],s['available']\\) for s in d['series']]\\); print\\('panels:', [p['id'] for p in d['panels']]\\)\")",
+      "Bash(curl -s \"localhost:8000/api/series/btc_5m?bucket=auto\")",
+      "Bash(./.venv/bin/python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('bars',len\\(d['bars']\\),'bucketSec',d['bucketSec'],'label',d['label']\\); print\\('stats',{k:round\\(v,1\\) for k,v in d['stats'].items\\(\\)}\\)\")",
+      "Bash(npm run *)",
+      "Bash(curl -s localhost:5173)",
+      "Bash(curl -s localhost:5173/api/health)",
+      "Bash(curl -s \"localhost:5173/api/series/btc_1h?bucket=auto\")",
+      "Bash(./Projects/otify-massive-extract/viz/backend/.venv/bin/python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('label:',d['label']\\); print\\('bars:',len\\(d['bars']\\),'| bucketSec:',d['bucketSec']\\); print\\('open→close:', d['stats']['open'],'→',d['stats']['close']\\)\")",
+      "Bash(pkill -f \"uvicorn server:app\")",
+      "Bash(nohup ./.venv/bin/uvicorn server:app --host 127.0.0.1 --port 8000)",
+      "Bash(./.venv/bin/python -c \"import sys,json;d=json.load\\(sys.stdin\\);print\\('series:',[\\(s['id'],s['label'],s['available']\\) for s in d['series']]\\);print\\('panels:',[p['id'] for p in d['panels']]\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" localhost:5173)",
+      "Bash(curl -s \"localhost:5173/api/series/btc?bucket=60&limit=1500\")",
+      "Bash(./backend/.venv/bin/python -c \"import sys,json;d=json.load\\(sys.stdin\\);print\\('bars',len\\(d['bars']\\),'bucket',d['bucketSec'],'capped',d['capped'],'dataStart',d['dataStart']\\)\")",
+      "Read(//Users/remuru/.claude/projects/-Users-remuru-Projects-otify-massive-extract/memory/**)",
+      "Bash(ls MEMORY.md)",
+      "Bash(curl -s localhost:8000/api/pred/checkpoints)",
+      "Bash(./.venv/bin/python -m json.tool)",
+      "Bash(curl -s localhost:8000/api/pred/windows)",
+      "Bash(./.venv/bin/python -c \"import sys,json;from datetime import datetime,timezone;d=json.load\\(sys.stdin\\);[print\\(f\\\\\"  win{w['idx']}: {datetime.fromtimestamp\\(w['start'],tz=timezone.utc\\).strftime\\('%Y-%m-%d %H:%M'\\)} ~ {datetime.fromtimestamp\\(w['end'],tz=timezone.utc\\).strftime\\('%H:%M'\\)}\\\\\"\\) for w in d['windows']]\")"
+    ]
+  }
+}

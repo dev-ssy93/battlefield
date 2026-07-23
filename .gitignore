@@ -1,0 +1,53 @@
+# === OS ===
+.DS_Store
+.claude/
+Thumbs.db
+
+# === Env / secrets ===
+.env
+.env.*
+!.env.example
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === Node / viz ===
+node_modules/
+viz/node_modules/
+viz/dist/
+dist/
+build/
+*.log
+npm-debug.log*
+yarn-error.log*
+vite.config.*.timestamp-*.mjs
+
+# === IDE ===
+.idea/
+.vscode/
+*.iml
+
+# === Data / large artifacts (uncomment if these should NOT be tracked) ===
+# *.parquet
+# data/*.parquet
+
+# === Unused / orphan files (import-trace, 2026-07-23) ===
+# 1. dead code (nothing imports it)
+viz/src/parquet.js
+# 2. standalone artifact set (not wired into vite build or backend)
+viz/tsla_compare.html
+viz/standalone_data.json
+viz/public/TSLA_2026-06-15.parquet
+viz/public/TSLA_2026-06-16.parquet
+# 3. example data (not loaded by backend datasets.json)
+model_pred.csv
+data/model_pred.csv
